@@ -1,0 +1,394 @@
+@import "tailwindcss";
+
+@theme {
+  /* Italian Luxury Color Palette */
+  --color-primary-bg: #faf3ec;
+  --color-secondary-bg: #f0e8de;
+  --color-tertiary-bg: #e8dfd4;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #7a7a7a;
+  --color-text-muted: #a8a098;
+  --color-gold: #b08d57;
+  --color-gold-light: #d4b88c;
+  --color-gold-hover: #c9a66b;
+  --color-dark: #0d0d0d;
+  --color-dark-secondary: #1a1a1a;
+  --color-border: #e0d8cf;
+  --color-border-light: #ede7df;
+  --color-success: #3c7a57;
+  --color-navy: #1e2a45;
+  --color-navy-light: #2a3a5c;
+  --color-terracotta: #8b5e3c;
+  --color-terracotta-light: #a67c5b;
+  --color-cream: #f5ede3;
+  --color-cream-dark: #f0e6d8;
+  --color-marble: #f8f5f0;
+  --color-charcoal: #2a2a2a;
+
+  /* Italian Luxury Fonts */
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-heading-alt: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-small: 'Manrope', sans-serif;
+
+  /* Spacing */
+  --spacing-section: 8rem;
+  --spacing-section-mobile: 4rem;
+
+  /* Container */
+  --container-max: 1400px;
+  --container-padding: 2rem;
+  --container-padding-mobile: 1rem;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Italian Luxury Shadows */
+  --shadow-soft: 0 2px 20px rgba(0, 0, 0, 0.04);
+  --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 12px 48px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.03);
+  --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.1);
+
+  /* Italian Luxury Transitions */
+  --transition-smooth: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-luxury: 600ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-slow: 800ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Animations */
+  --animate-fade-in: fade-in 0.8s ease-out;
+  --animate-slide-up: slide-up 0.8s ease-out;
+  --animate-scale-in: scale-in 0.6s ease-out;
+  --animate-reveal: reveal 1s cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-text-shimmer: text-shimmer 3s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(40px); clip-path: inset(0 0 100% 0); }
+    to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes text-shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-primary-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    font-family: var(--font-body);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: white;
+  }
+
+  /* Italian luxury scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-primary-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold);
+  }
+
+  /* Smooth image loading */
+  img {
+    transition: opacity var(--transition-smooth);
+  }
+
+  img[loading] {
+    opacity: 0;
+  }
+
+  img[loading].loaded,
+  img[loading][complete] {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .container-luxury {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+  }
+
+  @media (max-width: 768px) {
+    .container-luxury {
+      padding: 0 var(--container-padding-mobile);
+    }
+  }
+
+  .section-padding {
+    padding: var(--spacing-section-mobile) 0;
+  }
+
+  @media (min-width: 768px) {
+    .section-padding {
+      padding: var(--spacing-section) 0;
+    }
+  }
+
+  .section-padding-mobile {
+    padding: var(--spacing-section-mobile) 0;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Italian marble texture overlay */
+  .italian-texture {
+    position: relative;
+  }
+
+  .italian-texture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(255,255,255,0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.02) 0%, transparent 30%),
+      radial-gradient(circle at 50% 80%, rgba(200,180,160,0.02) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  /* Italian luxury image treatment */
+  .image-luxury {
+    @apply w-full h-full object-cover;
+    transition: transform var(--transition-luxury), filter var(--transition-smooth);
+  }
+
+  .image-luxury:hover {
+    transform: scale(1.03);
+    filter: brightness(1.05);
+  }
+
+  /* Italian card style */
+  .card-italian {
+    background: white;
+    border-radius: 0;
+    box-shadow: var(--shadow-card);
+    transition: all var(--transition-smooth);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .card-italian:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-gold-light);
+  }
+
+  /* Gold divider line */
+  .gold-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--color-gold);
+  }
+
+  .gold-divider-center {
+    width: 48px;
+    height: 1px;
+    background: var(--color-gold);
+    margin: 0 auto;
+  }
+
+  /* Italian luxury badge/pill */
+  .badge-italian {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 1rem;
+    font-size: 0.625rem;
+    font-family: var(--font-small);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 500;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    background: transparent;
+    transition: all var(--transition-smooth);
+  }
+
+  .badge-italian:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+
+  /* Line clamp utilities */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Skeleton loading */
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-secondary-bg) 25%, var(--color-tertiary-bg) 50%, var(--color-secondary-bg) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+  }
+
+  @keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Italian decorative underline */
+  .underline-italian {
+    position: relative;
+    display: inline-block;
+  }
+
+  .underline-italian::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition-smooth);
+  }
+
+  .underline-italian:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Italian luxury border accent */
+  .border-accent {
+    position: relative;
+  }
+
+  .border-accent::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 48px;
+    height: 2px;
+    background: var(--color-gold);
+  }
+
+  .border-accent-center {
+    position: relative;
+  }
+
+  .border-accent-center::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 2px;
+    background: var(--color-gold);
+  }
+
+  /* Italian luxury pattern divider */
+  .pattern-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--color-gold-light), transparent);
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-italian {
+    font-family: var(--font-heading-alt);
+  }
+
+  .text-italian-heading {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .tracking-luxury {
+    letter-spacing: 0.15em;
+  }
+
+  .tracking-italian {
+    letter-spacing: 0.1em;
+  }
+
+  .bg-italian-gradient {
+    background: linear-gradient(135deg, var(--color-primary-bg) 0%, var(--color-cream) 50%, var(--color-primary-bg) 100%);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 50%, var(--color-gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
