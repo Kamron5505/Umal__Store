@@ -4,7 +4,6 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Statistics } from '@/components/home/Statistics'
 import { BENEFITS } from '@/constants'
 import { Shield, Tag, Truck, MessageCircle } from 'lucide-react'
-import banner from '../assets/Umal-store__logo.jpg'
 
 const iconMap: Record<string, React.ReactNode> = {
   Shield: <Shield size={24} />,
@@ -33,7 +32,7 @@ export function AboutPage() {
               <div className="aspect-square bg-gradient-to-br from-dark via-dark-secondary to-dark overflow-hidden p-8 md:p-12 flex items-center justify-center">
                 <div className="w-full h-full bg-white/5 backdrop-blur-sm border border-gold/10 flex items-center justify-center p-6">
                   <img
-                    src={banner}
+                    src="/images/logo.jpg"
                     alt="UMAL STORE — Premium erkaklar modasi"
                     className="w-full h-full object-contain"
                     loading="lazy"

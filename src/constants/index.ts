@@ -9,6 +9,7 @@ export const SITE = {
   telegram: '@umal_store_admin',
   telegramUrl: 'https://t.me/umal_store_admin',
   reviewsUrl: 'https://t.me/UMAL_OTZIVI',
+  instagramUrl: 'https://www.instagram.com/um_al_store',
   deliveryTime: '5–12 Kun',
   deliveryCountries: ['Oʻzbekiston'],
   email: 'info@umalstore.uz',
@@ -41,13 +42,13 @@ export const NAV_ITEMS: NavItem[] = [
 ]
 
 export const CATEGORIES = [
-  { id: 'outerwear', label: 'Paltolar', image: '/images/products/dolcegabanna.jpg', count: 24, italian: 'Premium Paltolar' },
-  { id: 'suits', label: 'Kostyumlar', image: '/images/products/dvoyka.jpg', count: 18, italian: 'Elite Kostyumlar' },
-  { id: 'shirts', label: "Ko'ylaklar", image: '/images/products/t-shirt__burberry.jpg', count: 32, italian: "Klassik Ko'ylaklar" },
-  { id: 'trousers', label: 'Shimlar', image: '/images/products/papka__A4.jpg', count: 20, italian: 'Nafis Shimlar' },
-  { id: 'knitwear', label: "Trikotaj", image: '/images/products/dior__tapochki.jpg', count: 15, italian: 'Yuqori Sifatli Trikotaj' },
-  { id: 'accessories', label: 'Aksessuarlar', image: '/images/products/papka__A4.jpg', count: 28, italian: 'Zamonaviy Aksessuarlar' },
-  { id: 'shoes', label: 'Poyabzallar', image: '/images/products/dior__tapochki.jpg', count: 12, italian: 'Qo\'l Mehnati Poyabzallar' },
+  { id: 'outerwear', label: 'Paltolar', image: 'https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?w=400&h=500&fit=crop&auto=format', count: 24, italian: 'Premium Paltolar' },
+  { id: 'suits', label: 'Kostyumlar', image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=500&fit=crop&auto=format', count: 18, italian: 'Elite Kostyumlar' },
+  { id: 'shirts', label: "Ko'ylaklar", image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=500&fit=crop&auto=format', count: 32, italian: "Klassik Ko'ylaklar" },
+  { id: 'trousers', label: 'Shimlar', image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=500&fit=crop&auto=format', count: 20, italian: 'Nafis Shimlar' },
+  { id: 'knitwear', label: "Trikotaj", image: 'https://images.unsplash.com/photo-1434389677669-e08b4cda3a2e?w=400&h=500&fit=crop&auto=format', count: 15, italian: 'Yuqori Sifatli Trikotaj' },
+  { id: 'accessories', label: 'Aksessuarlar', image: 'https://images.unsplash.com/photo-1589756823695-278bc923f962?w=400&h=500&fit=crop&auto=format', count: 28, italian: 'Zamonaviy Aksessuarlar' },
+  { id: 'shoes', label: 'Poyabzallar', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=500&fit=crop&auto=format', count: 12, italian: 'Qo\'l Mehnati Poyabzallar' },
 ] as const
 
 export const STATS: StatItem[] = [

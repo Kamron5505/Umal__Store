@@ -28,7 +28,7 @@ export function ReviewsSection() {
             className="bg-white border border-border-light overflow-hidden card-italian md:row-span-2 max-h-[400px] md:max-h-none"
           >
             <img
-              src="/images/products/Otziv.png"
+              src="https://images.unsplash.com/photo-1579202678706-3adab8f6c4a1?w=600&h=800&fit=crop&auto=format"
               alt="Mijozlar sharhlari"
               className="w-full h-full object-contain md:object-cover"
               loading="lazy"

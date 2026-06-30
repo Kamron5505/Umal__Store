@@ -125,6 +125,16 @@ export function Footer() {
             <ul className="space-y-3.5 text-sm text-white/50 font-[family-name:var(--font-body)]">
               <li>
                 <a
+                  href={SITE.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-gold-light transition-colors duration-300"
+                >
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a
                   href={SITE.telegramUrl}
                   target="_blank"
                   rel="noopener noreferrer"

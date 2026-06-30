@@ -107,7 +107,7 @@ export function AdminProductForm() {
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean)
-    if (images.length === 0) images.push('/images/products/t-shirt__burberry.jpg')
+    if (images.length === 0) images.push('https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=600&h=800&fit=crop&auto=format')
 
     const productData: Product = {
       id: id || `custom-${Date.now()}`,
